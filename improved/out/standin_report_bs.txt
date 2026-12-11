@@ -1,0 +1,32 @@
+geo, persons cells published (of 180), share of section persons covered, occupations with fallback hours, occupations with fallback wage
+BE, 119, 0.996, -, OC0 OC6
+BG, 102, 0.980, -, OC0
+CZ, 147, 1.000, -, OC0
+DK, 106, 0.967, -, -
+DE, 128, 0.986, -, -
+EE, 75, 0.938, -, OC0
+IE, 80, 0.953, -, OC0
+EL, 120, 0.995, -, OC0 OC6
+ES, 148, 1.000, -, OC0
+FR, 140, 0.993, -, OC0
+HR, 109, 0.989, -, OC0
+IT, 143, 1.000, -, -
+CY, 98, 0.982, -, OC0
+LV, 80, 0.941, -, -
+LT, 111, 0.986, -, OC6
+LU, 32, 0.784, OC0, OC0
+HU, 119, 0.990, -, -
+MT, 73, 0.923, -, OC0
+NL, 142, 0.994, -, OC0
+AT, 115, 0.988, -, OC0 OC6
+PL, 120, 0.988, -, OC0
+PT, 113, 0.991, -, OC0
+RO, 92, 0.979, -, OC0
+SI, 99, 0.974, -, OC0
+SK, 79, 0.953, -, OC0
+FI, 90, 0.963, -, -
+SE, 106, 0.986, -, OC0
+IS, 79, 0.952, OC0, OC0
+NO, 82, 0.940, -, OC0 OC6
+CH, 134, 0.978, -, -
+UK, 147, 0.998, -, OC0

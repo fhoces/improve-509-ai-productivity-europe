@@ -1,0 +1,49 @@
+Checks against the authors, tier 2, 2026-12-11 (row 509). Each pair: ours against the paper, then the verdict.
+Tier 1 checks are in out/checks.txt and stand.
+
+Figure targets (code/05_figure_targets.py, out/figure_targets.csv), read from the vector drawings
+- Figure 6 preferred bar: 1.121 (text: around 1.1). Europe baseline bar 0.778; US bar 0.660.
+- Figure 3 Eloundou beta at 23 percent, Europe: 1.483. Figure 2 Europe line 0.778, US line 0.710.
+- Consistency: the baseline series of Figures 2, 3 and 4 agree within 0.001 in every country; calibration residuals under 0.0003.
+- Figure 5 (page 14) is a raster image: not read (it is needed only for the main output's country check).
+
+Europe average (code/06_europe_average.py, out/europe_average.txt), on the authors' own country points
+- Simple mean nearest: mean gap 0.007 over six series (GDP weights 0.058, value-added weights 0.060).
+- Figure 4 shifted (the preferred kind of adoption): 0.588 against 0.587. Uniform series: 1.0 to 1.4 percent below the paper's point (0.768 against 0.778 for the baseline), not explained.
+
+Stand-in block (code/07_standin.py, 03_weights.py, 04_gain.py), Acemoglu baseline at uniform 23 percent, gate S4: the Netherlands and the UK within 4 percent of Figure 2
+- groups flat, labour share by section: NL 0.623 against 0.745 (-16.4 percent); UK 0.612 against 0.787 (-22.3 percent, UK national accounts from the OECD, ruling pending); Europe 0.585 against 0.778; mean absolute gap over 31 countries 23.5 percent
+- groups flat, labour share by country: NL 0.629 against 0.745 (-15.6 percent); UK 0.615 against 0.787 (-21.9 percent, UK national accounts from the OECD, ruling pending); Europe 0.595 against 0.778; mean absolute gap over 31 countries 22.1 percent
+- groups nested, labour share by section: NL 0.658 against 0.745 (-11.7 percent); UK 0.647 against 0.787 (-17.8 percent, UK national accounts from the OECD, ruling pending); Europe 0.614 against 0.778; mean absolute gap over 31 countries 19.7 percent
+- groups nested, labour share by country: NL 0.662 against 0.745 (-11.1 percent); UK 0.650 against 0.787 (-17.4 percent, UK national accounts from the OECD, ruling pending); Europe 0.623 against 0.778; mean absolute gap over 31 countries 18.5 percent
+- Gate S4: FAILED. No aggregation rule or labour share switch brings the Netherlands or the UK within 4 percent; the nearest (nested, country) is 11 and 17 percent low.
+
+Diagnostics on the gap (computed past no gate: no adoption prediction is used)
+- Every country is low, under both exposure measures: ours over the paper's, mean 0.80 (Acemoglu baseline, Figure 2) and 0.86 (Eloundou beta at 23 percent, Figure 3); correlation of the two ratios across countries 0.91. Ireland is the outlier (0.51 and 0.54): its labour share D1/B1G is 0.29.
+- Exposed value added, Eloundou beta at a uniform 18 percent, simple mean: 6.99 (flat) and 7.15 (nested). The paper's 6.8 is for the preferred (shifted) scenario; Figure 4 puts shifted adoption 3.6 percent below uniform 18 at the Europe level, so the uniform-18 equivalent is about 6.8 x 0.609 / 0.587 = 7.05. Close, if the 6.8 line is exposed value added with no labour share in it; that is the reading under which 1.12 fits the arithmetic, not a stated definition (the triage left the line unresolved; ruling R3: shown, not a gate).
+- Implied labour share, gain over (exposed value added x 0.27): ours 0.51; the paper's 1.12 / (6.8 x 0.27) = 0.61 under that reading.
+- Ireland, independent of the 6.8 line: our compensation over value added is 0.29, yet the authors' Ireland point (0.726) is ordinary; given our exposure, Ireland would need a labour share of about 0.62, close to the 31-country mean of 0.63. The authors' labour share is not that raw ratio for Ireland.
+- The labour share needed to meet Figure 2, given our exposure, varies by country: 0.47 (Romania) to 0.81 (Luxembourg); the Netherlands 0.59 against our 0.52, the UK 0.65 against our 0.54. One level shift would not fit every country.
+- Our economy-wide Acemoglu exposure, value-added weighted, mean of countries: 0.195 (US wage-bill share in Acemoglu: 0.199).
+- Reading: the evidence points to the labour share term for most of the gap. The stand-in hours and wages and the 1-digit coarsening do not explain most of it, though the group rule alone moves the Netherlands by about 5 percent (flat against nested). The paper names its source (national accounts, compensation over value added by section) but no adjustment. Not tried: any other labour share definition, which would be a new rule chosen after seeing the gap.
+
+Main output (Figure 6 preferred, 1.12; band 1.075 to 1.15): not computed. Stopped at S4, and S3 (adoption N) and the UK national accounts source are still open from tier 1.
+
+Tier 2, continued (2026-12-11), after the project lead's answer on S4: "Run through, record the miss"
+Recorded misses and marks, not fixes: S3 waived (adoption regression N 320 against 265); S2 accepted (UK national accounts from the OECD); the 17 country-sections with no 2016 wage left out; Europe = simple mean; labour share = compensation over value added by section (Eurostat), no other definition tried. Nothing tuned.
+Adoption prediction: out/diagnostics-past-gate/adoption_cs.csv, from code/02_adoption.py --past-gate (rerun on 2026-12-11, outputs byte-identical to tier 1).
+Headline variant fixed before the run: ISCO groups nested (nearer the Netherlands and the UK in the S4 block check), labour share by section, Europe simple mean.
+
+Main output, Figure 6 preferred (Eloundou beta, shifted country-sector adoption): 0.885 against 1.121; band 1.075 to 1.15: MISSED (-21.1 percent).
+- variant nested, labour share country average: 0.904
+- variant flat, by section: 0.863
+- variant flat, country average: 0.883
+- variant rescaled adoption instead of shifted, nested, by section: 0.859
+Side checks (reported, not gates)
+- Eloundou beta at uniform 23 percent, Europe: 1.266 (nested), 1.236 (flat) against 1.483 (Figure 3).
+- The 6.8 percent line: our exposed value added in the preferred scenario 6.45 (nested), 6.30 (flat) against 6.8.
+- Adoption, from tier 1 (now used): value-added-weighted mean 14.34 against 13.8; Bulgaria shifted 7.81 against 8.2; Switzerland shifted 29.07 against 29.3.
+- Acemoglu exposure with shifted adoption against Figure 4 (green): Europe 0.424 against 0.587; with rescaled against Figure 4 (purple): 0.411 against 0.588. Scenario over own baseline, Europe: ours 0.69, paper 0.75; across countries the pattern correlates at 0.98, but Norway is far lower (1.11 against 1.65) and Luxembourg (1.09 against 1.39).
+- Figure 5 preferred diamonds by country: not read (raster).
+Reading: two shortfalls compound. The labour share term (S4 diagnostics above) lowers every scenario by about a fifth; the adoption block's shifted series, relative to the baseline, is about 8 percent lower than the paper's at the Europe level, with the largest gaps in Norway and Luxembourg. The exposed value added of the preferred scenario (6.45) is 5 percent below 6.8.
+Level by the rules: 5 of 7 (main output misses), marks: our code; stand-in data (Eurostat 1-digit public tables); our choices for unstated parameters; recorded misses (adoption N, S4 block gate, main output).

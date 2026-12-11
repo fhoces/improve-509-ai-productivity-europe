@@ -74,3 +74,62 @@ python3 code/03_weights.py --hours <hours.csv> --wages <wages.csv>
 python3 code/04_gain.py --exposure out/industry_exposure.csv --measure elo_beta --adoption out/adoption_cs.csv --adoption-col shifted --name preferred
 python3 test/run_test.py
 ```
+
+## Tier 2 (2026-12-11): Eurostat 1-digit stand-in
+
+Ruling R1 of the project lead (2026-12-11, "Yes, stand-in"): Eurostat's public 1-digit tables count as a stand-in for
+the restricted EU-LFS and EU-SILC microdata. Match rule for the main output (R2): 1.075 to 1.15 against Figure 6's
+1.12. Built by an agent (Opus 5.5) in this folder, which is the current copy (the folder improve-work/509 of the
+census project is the tier 1 copy; `inputs/` was copied from there on 2026-12-11, every sha256 equal to SOURCES.tsv).
+
+State: stopped at the plan's stop S4. The stand-in block misses the Netherlands and the UK by 11 to 22 percent, and
+every country is low by about the same factor. The diagnostics point at the labour share term, not the stand-in data
+(`out/checks_tier2.txt`). The main output was not computed: S4 is open, and so are S3 (adoption N) and the UK national
+accounts source from tier 1.
+
+| Script | What it does | Output |
+|---|---|---|
+| `code/05_figure_targets.py [pdf]` | Reads the authors' values off the vector Figures 2, 3, 4 and 6 (PDF pages 11 to 15) | `out/figure_targets.csv` |
+| `code/06_europe_average.py` | Which average of the authors' own country points gives their "Europe" point (simple, GDP, value added) | `out/europe_average.txt` |
+| `code/07_standin.py [--ses-nace B-S_X_O\|B-S]` | Hours (persons x usual hours by ISCO major group and section) and wages (SES 2018 by ISCO major group) in the layout of `03_weights.py` | `inputs/standin_hours.csv`, `inputs/standin_wages.csv`, `out/standin_report.txt` |
+
+Run of the block check (Acemoglu baseline at uniform 23 percent; Eloundou beta at 23 percent as a second check):
+
+```
+python3 code/05_figure_targets.py
+python3 code/06_europe_average.py
+python3 code/07_standin.py
+for g in flat nested; do
+  python3 code/03_weights.py --hours inputs/standin_hours.csv --wages inputs/standin_wages.csv \
+      --exposure out/exposure_isco_$g.csv --out out/tier2/industry_exposure_$g.csv
+  for ls in section country; do
+    python3 code/04_gain.py --exposure out/tier2/industry_exposure_$g.csv --measure ace --adoption uniform:23 \
+        --labour-share $ls --name baseline_${g}_$ls --outdir out/tier2
+  done
+  python3 code/04_gain.py --exposure out/tier2/industry_exposure_$g.csv --measure elo_beta --adoption uniform:23 \
+      --name elobeta23_${g}_section --outdir out/tier2
+done
+```
+
+Tier 1 files changed in tier 2, by appending only: this README (this section) and `out/choices.tsv` (7 rows at the
+end, from "Hours by occupation and section"). `code/fetch_eurostat.py` was edited and then restored; it is
+byte-identical to the tier 1 copy. No other tier 1 file changed.
+
+### Tier 2, continued (2026-12-11): run through to the main output
+
+The project lead's answer on S4: "Run through, record the miss". The open points were taken as marks, not fixed: S3
+waived (adoption N 320 against 265), the UK national accounts from the OECD, the 17 country-sections with no 2016 wage
+left out, the simple mean for Europe, the labour share as built. Nothing was tuned.
+
+Result: the preferred scenario gives 0.885 for Europe against 1.121 (band 1.075 to 1.15): a miss, 21 percent low.
+Variants 0.838 to 0.904. Side checks and the reading of the gap in `out/checks_tier2.txt`. Level 5 of 7.
+
+```
+python3 code/02_adoption.py --past-gate      # writes out/diagnostics-past-gate/adoption_cs.csv
+python3 code/04_gain.py --exposure out/tier2/industry_exposure_nested.csv --measure elo_beta \
+    --adoption out/diagnostics-past-gate/adoption_cs.csv --adoption-col shifted --name preferred_nested_section \
+    --outdir out/tier2
+```
+
+Five rows added at the end of `out/choices.tsv` (from "Adoption gate S3").
+
