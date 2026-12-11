@@ -1,0 +1,14 @@
+(1) wage 2016, country and sector FE: slope 0.697 (se 0.180), intercept -6.396, N 320, countries 32, sectors 11
+(2) wage 2016, no FE: slope 0.496 (se 0.110), intercept 2.008, N 320, countries 32, sectors 11
+(3) wage 2020, country and sector FE (paper: 2021): slope 0.567 (se 0.184), intercept -4.652, N 312, countries 31, sectors 11
+(4) labour cost 2016, country and sector FE: slope 0.532 (se 0.130), intercept -7.199, N 320, countries 32, sectors 11
+Countries in the column (2) panel: AT, BA, BE, BG, CY, CZ, DE, DK, EE, EL, ES, FI, FR, HR, HU, IE, IT, LT, LU, LV, ME, MT, NL, NO, PL, PT, RO, RS, SE, SI, SK, TR
+Sample countries not in it: IS, CH, UK
+Non-sample countries in it: BA, ME, RS, TR
+Cluster: twoway
+Gate S3 (slope 0.42 to 0.62 and N within 15 of 265): FAILED
+Country-sections with value added but no 2016 wage (no prediction): 17: AT-O, BE-O, CY-B, CY-D, EL-B, EL-O, EL-S, IS-B, IS-I, IS-L, IS-M, IS-N, IS-S, LU-O, MT-O, NO-O, SE-O
+Value-added-weighted mean prediction, sections B to S excluding O, all countries: 14.34 (paper 13.8)
+BG economy-wide: 2023 estimate 4.16 (paper 4.0), shifted 7.81 (paper 8.2)
+CH economy-wide: 2023 estimate 25.42 (paper 25.1), shifted 29.07 (paper 29.3)
+Predictions above computed PAST THE GATE (S3 failed): diagnostics, not passed checks

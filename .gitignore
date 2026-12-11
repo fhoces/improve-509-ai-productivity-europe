@@ -1,0 +1,6 @@
+improved/inputs/*
+!improved/inputs/SOURCES.tsv
+*.pdf
+*.xlsx
+*.zip
+__pycache__/

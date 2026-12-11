@@ -1,0 +1,10 @@
+elo_alpha: 798 SOC 2018 codes with a value; 798 found in the BLS crosswalk; 778 SOC 2010 codes reached of 840; 778 of them in the ISCO crosswalk; 430 ISCO 4-digit codes with a value of 438 in the crosswalk
+elo_alpha: ISCO 4-digit codes with no value: 0110, 0210, 3413, 4213, 7133, 8155, 8159, 9613
+elo_beta: 798 SOC 2018 codes with a value; 798 found in the BLS crosswalk; 778 SOC 2010 codes reached of 840; 778 of them in the ISCO crosswalk; 430 ISCO 4-digit codes with a value of 438 in the crosswalk
+elo_beta: ISCO 4-digit codes with no value: 0110, 0210, 3413, 4213, 7133, 8155, 8159, 9613
+elo_gamma: 798 SOC 2018 codes with a value; 798 found in the BLS crosswalk; 778 SOC 2010 codes reached of 840; 778 of them in the ISCO crosswalk; 430 ISCO 4-digit codes with a value of 438 in the crosswalk
+elo_gamma: ISCO 4-digit codes with no value: 0110, 0210, 3413, 4213, 7133, 8155, 8159, 9613
+ace: 798 SOC 2018 codes with a value; 798 found in the BLS crosswalk; 778 SOC 2010 codes reached of 840; 778 of them in the ISCO crosswalk; 430 ISCO 4-digit codes with a value of 438 in the crosswalk
+ace: ISCO 4-digit codes with no value: 0110, 0210, 3413, 4213, 7133, 8155, 8159, 9613
+Crosswalk: 438 4-digit codes (2110 and 3150 stand for rows coded at the group level, 211 and 315), 130 distinct 3-digit prefixes (ISCO-08 has 130 minor groups)
+ISCO 3-digit groups with a value, by measure: {'ace': 128, 'elo_alpha': 128, 'elo_beta': 128, 'elo_gamma': 128}; prefixes with no value: 011, 021 (the paper: exposure available at the 3-digit level)

@@ -1,0 +1,10 @@
+Execution test on made-up files (test/madeup/, first line MADE UP, FOR EXECUTION ONLY)
+passed: 03_weights.py finishes on made-up files
+passed: 04_gain.py finishes on made-up files
+passed: planted gain comes back exactly (one occupation fully exposed, others zero)
+passed: doubling uniform adoption doubles the gain
+passed: Europe average switch (simple, value added, GDP) changes nothing when countries are equal
+passed: country-section adoption file gives the closed form
+passed: labour share switch changes nothing when all sections share one labour share
+passed: 1-digit layout gives the same industry exposure when the codes nest one to one
+8 of 8 passed

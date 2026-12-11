@@ -1,0 +1,9 @@
+Paper, Table A2: column (2) 0.52 (0.10), column (1) 0.75 (0.22), N 265, 30 countries, 11 sectors
+A (rule): all countries with both values, 11 single sections: N 320, countries 32, sectors 11; column (2) 0.496 (0.110), intercept 2.01; column (1) 0.697 (0.180)
+B: the paper's sample countries only: N 288, countries 28, sectors 11; column (2) 0.511 (0.109), intercept 1.53; column (1) 0.612 (0.184)
+C: A without France and Sweden (values flagged b, break in series): N 298, countries 30, sectors 11; column (2) 0.506 (0.115), intercept 2.17; column (1) 0.710 (0.193)
+D: sections C, D_E, F to N, S951 (S wage); diagnostic only, tried after seeing A: N 320, countries 32, sectors 11; column (2) 0.428 (0.103), intercept 2.55; column (1) 0.556 (0.141)
+D, sample countries only: N 288, countries 28, sectors 11; column (2) 0.440 (0.103), intercept 2.14; column (1) 0.489 (0.135)
+E: 10 sections with D_E; diagnostic only: N 304, countries 32, sectors 10; column (2) 0.430 (0.104), intercept 2.63; column (1) 0.493 (0.124)
+E, sample countries only: N 274, countries 28, sectors 10; column (2) 0.443 (0.104), intercept 2.20; column (1) 0.418 (0.115)
+Every panel misses N (265, plus or minus 15); every column (2) slope is inside 0.42 to 0.62.

@@ -1,0 +1,30 @@
+Checks against the authors, 2026-12-10 (row 509). Each pair: ours against the paper, then the verdict.
+
+Inputs
+- EU27 hourly wage 2016, Labour Cost Survey D111 (lc_ncost_r2, 10+ employees, sections B to S excluding O): 19.33 against "around 19.2" (TXT line 1158): consistent (decides D111 over D01, 25.90).
+- Acemoglu (2024) exposure, US wage-bill weighted share, from the output saved in the author's own notebook: 19.98 percent against 19.9 cited (TXT line 336): consistent (the column "automation" is the author's baseline measure).
+
+Exposure block (01_exposure.py)
+- ISCO-08 3-digit groups with a value: 128 of the crosswalk's 130 prefixes (ISCO-08 has 130 minor groups); no value for 011 and 021, armed forces officers (paper: exposure available at the 3-digit level, TXT line 745): passed. 8 ISCO 4-digit codes have no value. Two crosswalk rows are coded at the group level (211, 315) and are kept in their groups (out/exposure_hops.txt).
+
+Adoption block (02_adoption.py), Table A2 (PDF page 25), panel A (rule)
+- Column (2) slope: 0.496 (se 0.110) against 0.52 (0.10): inside 0.42 to 0.62.
+- Column (2) observations: 320 (32 countries, 11 sectors) against 265 (30 countries, 11 sectors): outside 265 plus or minus 15.
+- Column (1) slope: 0.697 (0.180) against 0.75 (0.22). Reported.
+- Column (3) slope, wage 2020 (paper 2021): 0.567 (0.184), N 312, against 0.57 (0.24), N 252. Reported.
+- Column (4) slope, labour cost: 0.532 (0.130) against 0.58 (0.17). Reported.
+- Gate S3: FAILED on N only. The script stops before any prediction. Other panels (out/adoption_panels.txt): every one misses N (274 to 320), every column (2) slope inside the band.
+
+Computed past the gate (out/diagnostics-past-gate/, run with --past-gate): diagnostics, not passed checks
+- Value-added-weighted mean of the 2023 prediction, sections B to S excluding O: 14.34 against 13.8.
+- Bulgaria economy-wide 2023: 4.16 against 4.0; shifted 7.81 against 8.2.
+- Switzerland economy-wide 2023: 25.42 against 25.1; shifted 29.07 against 29.3.
+
+National accounts
+- UK: nama_10_a64 holds no UK value for any year (stop S2 for the UK); OECD Table 6, 2019, proposed in its place.
+- Malta: sections B and D not published (16 of 18 sections).
+
+Main output (Figure 6 preferred, 1.12; band 1.075 to 1.15): not computed. The chain stops at gate S3, and tier 2
+(the Eurostat 1-digit stand-in) was not started.
+
+Wage-bill and gain blocks (03, 04): execution test on made-up files, 8 of 8 passed (test/RESULT.txt).
