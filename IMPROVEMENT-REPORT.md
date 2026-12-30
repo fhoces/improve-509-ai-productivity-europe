@@ -5,8 +5,8 @@
 | Study | Artificial Intelligence and Productivity in Europe |
 | Authors | Florian Misch, Ben Park, Carlo Pizzinelli and Galen Sher, 2025 |
 | Version used | IMF Working Paper WP/25/67 (April 2025), with the CESifo Working Paper 12401 version (2026) |
-| Census score before | 3 of 7: method described in detail, no code or data published |
-| Census score after | 5 of 7: the chain runs to the main output on public stand-in data and misses it (0.885 against 1.12); marks "our code", "stand-in data (Eurostat 1-digit public tables)", "our choices for unstated parameters" (4 of 7 after the first tier, 10 December) |
+| Census score before | 2 of 6: method described in detail, no code or data published |
+| Census score after | 4 of 6: the chain runs to the main output on public stand-in data and misses it (0.885 against 1.12); marks "our code", "stand-in data (Eurostat 1-digit public tables)", "our choices for unstated parameters" (3 of 6 after the first tier, 10 December) |
 | Date | 10 December 2026 (first tier), 11 December 2026 (second tier) |
 | Done by | Claude Opus 5.5 (search, plan, code and checks), under the census project's improvement protocol |
 | Cost | 16.67 dollars at list prices: 5.54 for the search and plan, 5.93 for the first tier, 5.20 for the second tier |
@@ -17,7 +17,7 @@ preferred scenario (Figure 6). The authors published no code or data, and the we
 This repository adds code for the whole chain. In a first tier the public blocks ran: occupation exposure, and the
 adoption regression of Table A2 on Eurostat's tables. In a second tier, at the census project lead's rulings, Eurostat's
 public tables at the 1-digit occupation and industry level stood in for the restricted microdata, and the chain ran to
-the main output: 0.885 for Europe against the paper's 1.12, 21 percent low. The study moves from 3 to 5 of 7: the chain
+the main output: 0.885 for Europe against the paper's 1.12, 21 percent low. The study moves from 2 to 4 of 6: the chain
 runs and does not match.
 
 ## 2. What the authors published
